@@ -2,7 +2,7 @@ Singkong Programming Language Interpreter
 (c) Noprianto <nop@noprianto.com>, 2019-2026
 Website: nopri.github.io
 License: Free to use or redistribute, no warranty
-Version: 13.1 (2026-October-31 +07:00)
+Version: 13.2 (2026-December-07 +07:00)
 
 Singkong is based on Monkey.java: an open source, simple implementation of 
 Monkey programming language interpreter in Java.
@@ -58,8 +58,9 @@ Bundled Libraries:
 30. Example: UDP server and client 
 31. Example: String interpolation, template engine, regular expression
 32. Example: QR Code
-33. Integration: Sending email
-34. Changelog
+33. Example: Time-based One-Time Password (TOTP) Generator
+34. Integration: Sending email
+35. Changelog
 
 
 -----------------------------------------------------------------------------
@@ -112,7 +113,7 @@ built-in functions, please set -DDISABLE=-.
   - No command line argument: interactive
         java -jar Singkong.jar
 
-        Singkong 13.1
+        Singkong 13.2
         Press ENTER to quit
         > var hello = "Hello World"
         > hello
@@ -344,14 +345,18 @@ print, println, puts, string, type, types, variables
         true  
   - index operator
   - modify STRING: please use built-in function set
-  - related functions: array_string, base64_decode, base64_encode, call, center, 
-    count, cr, crlf, dir, empty, endswith, equals, eval, extract, extract_group, 
+  - related functions: array_string, base32_decode, base32_encode, 
+    base64_decode, base64_encode, call, center, 
+    count, cr, crlf, dir, empty, endswith, equals, eval, 
+    extract, extract_group, 
     in, index, interpolate, isalnum, isalnumspace, isalpha, isdigit, 
     isemail, islower, isupper, join, 
-    left, len, lf, lower, matches, md5, md5_file, newline, ord, parse_string, 
-    quote, random_string, replace, right, set, sha1, sha1_file, sha256, 
-    sha256_file, sha384, sha384_file, sha512, sha512_file, slice, sort_string, 
-    split, startswith, stat, tab, template, trim, upper, uuid
+    left, len, lf, lower, matches, md5, md5_file, newline, ord, 
+    parse_string, quote, random_base32, random_string, 
+    replace, right, set, sha1, sha1_file, sha256, 
+    sha256_file, sha384, sha384_file, sha512, sha512_file, 
+    slice, sort_string, split, startswith, stat, tab, 
+    template, totp_generate, trim, upper, uuid
   - special characters: cr, crlf, lf, newline, quote, tab
   - file related functions: abs, append, copy, copy_resource, delete, 
     file_contents, mkdir, read, rename, temp_file, write 
@@ -711,8 +716,9 @@ print, println, puts, string, type, types, variables
 - DATE
   - @ @Y @YY @YYY @YYYY @YYYYM @YYYYMM @YYYYMMD @YYYYMMDD @YYYYMMDDh 
     @YYYYMMDDhh @YYYYMMDDhhm @YYYYMMDDhhmm @YYYYMMDDhhmms @YYYYMMDDhhmmss
-  - related functions: date, datetime, day, days_of_month, diff, format_date, 
-    format_datetime, format_diff, format_time, hour, is_leap_year, minute, 
+  - related functions: date, datetime, day, days_of_month, diff, 
+    format_date, format_date_locale, format_datetime, 
+    format_diff, format_time, hour, is_leap_year, minute, 
     month, number, number_date, part, second, sort_date, year
   - file related functions: stat
   - From DATE to NUMBER: number:
@@ -982,7 +988,8 @@ print, println, puts, string, type, types, variables
 To get a list of built-in functions, please call builtins()
 ["_E", "_PI", "ABS", "ACOS", "ADD", "ADD_E", "ADD_N", "ADD_S", "ADD_W", 
 "APPEND", "ARGUMENTS", "ARRAY", "ARRAY_EQUALS", "ARRAY_EXTEND", 
-"ARRAY_EXTEND_ALL", "ARRAY_NUMBER", "ARRAY_STRING", "ASIN", "ATAN", "AVERAGE", 
+"ARRAY_EXTEND_ALL", "ARRAY_NUMBER", "ARRAY_STRING", "ASIN", "ATAN", 
+"AVERAGE", "BASE32_DECODE", "BASE32_ENCODE", 
 "BASE64_DECODE", "BASE64_ENCODE", "BEEP", "BOOLEAN_XOR", "BUILTINS", 
 "BUTTON_IMAGE", "BYTE_TO_UNSIGNED", "BYTES_TO_UNSIGNED", "BYTES_TO_UNSIGNED24", 
 "BYTES_TO_UNSIGNED32", "CALL", "CALL_INFO", "CBRT", "CENTER", "CGI_CONTENTS", 
@@ -1002,7 +1009,8 @@ To get a list of built-in functions, please call builtins()
 "EXIT", "EXP", "EXTRACT", "EXTRACT_GROUP", "FACTOR", "FACTORIAL", 
 "FILE_CONTENTS", "FILL_ARC", "FILL_OVAL", "FILL_POLYGON", 
 "FILL_RECT", "FILL_ROUND_RECT", "FIRST", "FONTS", 
-"FORMAT_DATE", "FORMAT_DATETIME", "FORMAT_DIFF", "FORMAT_TIME", "FRAME", 
+"FORMAT_DATE", "FORMAT_DATE_LOCALE", "FORMAT_DATETIME", 
+"FORMAT_DIFF", "FORMAT_TIME", "FRAME", 
 "FRAME_CLOSE", "FRAME_IMAGE", "FRAME_LOCATION", "FRAME_MAX", "FRAME_MIN", 
 "FRAME_NORMAL", "FRAME_TOP", "FROM_BIN", "FROM_HEX", "FROM_OCT", "GET", 
 "GRID_ADD", "GRID_CLEAR", "GRID_REMOVE", "GUI", "HASH", "HELP", "HIDE", 
@@ -1029,7 +1037,7 @@ To get a list of built-in functions, please call builtins()
 "POPUP_HIDE", "POPUP_SHOW", "PRIME_FACTOR", "PRINT", "PRINTER", 
 "PRINTLN", "PROGRAM_EXT",  "PROPERTIES_READ", "PROPERTIES_WRITE", 
 "PUSH", "PUTS", "QUERY", "QUOTE", "RADIO_GROUP", 
-"RANDOM", "RANDOM_STRING", "RANGE", "READ", "READ_BYTE", 
+"RANDOM", "RANDOM_BASE32", "RANDOM_STRING", "RANGE", "READ", "READ_BYTE", 
 "READ_BYTE_UNSIGNED", "RECT_ARRAY_SIZE", "RECT_ARRAY_SIZE_OF", 
 "REMOVE", "REMOVE_E", "REMOVE_N", "REMOVE_S", "REMOVE_W", "RENAME", 
 "REPLACE", "REQUIRE", "REQUIRE_RUNTIME", "RESET", "RESIZABLE", "REST", 
@@ -1050,7 +1058,8 @@ To get a list of built-in functions, please call builtins()
 "TABLE_SET_RENDERER", "TABLE_SET_ROW_HEIGHT", "TABLE_SET_VALUE", "TABLE_TOP", 
 "TAN", "TANH", "TEMP_FILE", "TEMPLATE", "THREAD", "THREAD_ALIVE", "THREAD_JOIN", 
 "TIMER", "TIMER_RUNNING", "TITLE", "TO_BIN", "TO_DEGREES", "TO_HEX", "TO_OCT", 
-"TO_RADIANS", "TRIM", "TYPE", "TYPES", "UDP_CLOSE", "UDP_RECEIVE", "UDP_SEND", 
+"TO_RADIANS", "TOTP_GENERATE", "TRIM", "TYPE", "TYPES", 
+"UDP_CLOSE", "UDP_RECEIVE", "UDP_SEND", 
 "UDP_SEND_BYTE_ARRAY", "UDP_SET_TIMEOUT", "UDP_SOCKET", "UDP_SOCKET_PORT", 
 "UNSIGNED24_TO_BYTE_ARRAY", "UNSIGNED32_TO_BYTE_ARRAY", "UNSIGNED_RIGHT_SHIFT", 
 "UNSIGNED_TO_BYTE", "UNSIGNED_TO_BYTE_ARRAY", "UPPER", "URL_DECODE", 
@@ -1063,7 +1072,7 @@ To get a list of built-in functions, please call builtins()
 "X_QRCODE_DATA_BASE64", "YEAR"]
 
 >  len(builtins())
-409
+414
 
 Note: a built-in function may be disabled when the interpreter is run. In such
 case, an error will be returned when the function is called. 
@@ -5211,7 +5220,42 @@ show()
 
 -----------------------------------------------------------------------------
 
-33. Integration: Sending email
+33. Example: Time-based One-Time Password (TOTP) Generator
+    reset()
+    size(800, 120)
+    title("Time-based One-Time Password (TOTP) Generator")
+    var s = component("text", "")
+    var g = component("text", "", true)
+    config(s, "border", "Secret")
+    config(g, "border", "Generated (every 5 seconds)")
+    add([s, g])
+    show()
+
+    var f = fn() {
+        statusbar(1, format_date(@), true)
+        statusbar(2, format_date(@, "HH:mm:ss"), true)
+        var c = trim(get(s, "contents"))
+        config(g, "contents", "")
+        var m = "EMPTY"
+        if (!none(c)) {
+            var o = totp_generate(c)
+            if (o != null) {
+                config(g, "contents", o)
+                var m = "OK"
+            } else { 
+                var m = "ERROR"
+            }
+        }
+        statusbar(3, m, true)
+    }
+
+    f()
+    timer(5000, f)
+
+
+-----------------------------------------------------------------------------
+
+34. Integration: Sending email
 - Using Twilio SendGrid Email API
   built-in module: mail_s
   Client for the Twilio SendGrid Email API
@@ -5463,7 +5507,16 @@ show()
   
 -----------------------------------------------------------------------------
 
-34. Changelog
+35. Changelog
+Version: 13.2 (2026-December-07 +07:00)
+- 414 built-in functions
+  new: base32_decode, base32_encode,
+  format_date_locale, random_base32,
+  totp_generate
+- 11 built-in modules
+- Total lines of code: 41200 
+  (35964 Java + 5236 Singkong)
+
 Version: 13.1 (2026-October-31 +07:00)
 - 409 built-in functions
   new: cgi_print, cgi_text, integer_lcm
